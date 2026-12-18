@@ -23,6 +23,9 @@ jobs:
             php: "8.5"
           - tag: "8.4"
             php: "8.4"
+          - tag: "8.4-node26"
+            php: "8.4"
+            target: laravel-node26
           - tag: "8.3"
             php: "8.3"
 
@@ -47,8 +50,9 @@ jobs:
         with:
           push: true
           context: ${{ matrix.php }}
+          target: ${{ matrix.target }}
           platforms: linux/amd64,linux/arm64
           tags: |
             ${{ env.IMAGE }}:${{ matrix.tag }}
-          cache-from: type=registry,ref=${{ env.IMAGE }}:${{ matrix.tag }}:buildcache
+          cache-from: type=registry,ref=${{ env.IMAGE }}:${{ matrix.tag }}
           cache-to: type=inline
